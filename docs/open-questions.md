@@ -20,28 +20,33 @@ Track architectural decisions here before finalizing the Bill of Materials (BOM)
   - **Internal LiPo/Li-ion pack + BMS -> `VIN` (7–24V) or 5V/3A buck:** Cleaner internal battery build, requires forcing USB-C Host mode (`JCTL` jumper or systemd override) + externally powered USB hub if powering via `VIN`.
   - **Mostly desk-tethered (wall USB-C PD PSU):** Maximum power headroom with zero battery weight.
 
-## 3. Display & Audio Hardware Path
-- **Status:** Open
-- **Decision:** TBD
-- **Options:**
-  - **Path A (Recommended):** Official **Arduino UNO Media Carrier** + **Waveshare `7-DSI-TOUCH-A`** (7" IPS capacitive touch via single FPC ribbon) + built-in 3.5 mm Line Out.
-  - **Path B:** Powered USB-C PD hub + generic 7" HDMI/USB touchscreen + class-compliant USB-C audio DAC/interface.
+## 3. Audio Architecture
+- **Status:** Direction Set (Low-Latency Priority)
+- **Decision:** Prioritize unrestricted, low-latency stereo audio over a dedicated **USB Audio Class 2.0 (UAC2)** interface on Linux (with a `PREEMPT_RT` kernel upgrade path), while keeping **STM32U585 `SAI1`/`SAI2`** accessible in the GPIO bay for optional Bela-style sub-2 ms I²S DSP. Explicitly avoid relying on the Media Carrier's PMIC-driven differential-mono Line Out as the primary synth stage.
+- **Remaining Sub-Decision:**
+  - **Internal panel-mounted UAC2 DAC board** (cleanest integrated chassis jacks, stereo out) vs. **compact 2-in/2-out USB audio interface** (adds low-noise stereo/instrument inputs alongside stereo outputs).
 
-## 4. Keyboard & Touchpad Hardware
+## 4. Display & External Monitor Strategy
+- **Status:** Direction Set (External Display Required; Wireless Acceptable)
+- **Options:**
+  - **Option 1 (Cleanest USB Audio Bus):** **Arduino UNO Media Carrier** (for MIPI-DSI only) + **Waveshare `7-DSI-TOUCH-A`** + **wireless casting** (Miracast / Chromecast / Sunshine) for on-the-fly external screens + optional `arduino-linux-config` reboot into wired USB-C DP Alt-Mode when docked.
+  - **Option 2 (Zero-Reboot Wired External Display):** Powered multi-TT USB-C PD hub (HDMI out) + **2-way HDMI switch** to a 7" HDMI/USB touchscreen or external monitor (eliminates the Media Carrier, shares USB hub with UAC2 audio).
+
+## 5. Keyboard & Touchpad Hardware
 - **Status:** Open
 - **Decision:** TBD
 - **Options:**
   - **Wired USB mechanical (40% / 60% / ortholinear) + standalone USB trackpad** (e.g., Cirque GlidePoint or compact touchpad module) — zero wake lag, no secondary batteries.
   - **Bluetooth keyboard/trackpad** — fewer internal cables, accepts wireless wake latency and separate charging.
 
-## 5. Freewriter / Typewriter UX
+## 6. Freewriter / Typewriter UX
 - **Status:** Open
 - **Decision:** TBD
 - **Options:**
   - **Terminal-first TUI:** Boot straight into tmux / Neovim (`zen-mode`) or WordGrinder; ultra-fast, minimal RAM, pure typewriter feel.
   - **Touch-friendly GUI:** Minimal compositor + GUI Markdown editor for easier touch navigation alongside keyboard use.
 
-## 6. Live-Coding Synth Stack
+## 7. Live-Coding Synth Stack
 - **Status:** Open
 - **Decision:** TBD
 - **Options:**
@@ -49,9 +54,10 @@ Track architectural decisions here before finalizing the Bill of Materials (BOM)
   - **SuperCollider + TidalCycles**
   - **ORCA + Pure Data / FluidSynth / SuperCollider** (TUI sequencer + lean DSP)
   - **Pure Data / ChucK** standalone
+  - **STM32U585 `SAI` + I²S Codec ("Mini-Bela")** running bare-metal/Zephyr C++ or Faust DSP controlled from Linux
   - **Sonic Pi** (evaluate 4 GB RAM footprint carefully)
 
-## 7. External AI Topology (For Coding Agents & Deep Editing)
+## 8. External AI Topology (For Coding Agents & Deep Editing)
 - **Status:** Open
 - **Decision:** TBD
 - **Options:**

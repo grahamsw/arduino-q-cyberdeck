@@ -17,6 +17,9 @@ The cyberdeck runs **Debian Linux** on the Qualcomm QRB2210 MPU (4 GB RAM, 32 GB
     - Session word-count progress bar during freewriting
     - Wi-Fi online/air-gapped badge
     - Beat clock / step sequencer or VU meter in synth mode
+- **External Display Workflows:**
+  - *Wireless casting on demand (Option 1):* Launch **Miracast / Wi-Fi Direct (`gnome-network-displays`)**, **Chromecast** (Chromium Desktop Cast, `catt`, or `mkchromecast`), or **Sunshine/Moonlight** for external displays without rebooting. Keep casting disabled during ultra-low-buffer audio work to avoid Wi-Fi/encoder jitter.
+  - *Wired DP Alt-Mode dock toggle:* Provide a helper script wrapping `arduino-linux-config` to switch the `.dtbo` display profile between internal MIPI-DSI and wired USB-C DisplayPort Alt-Mode across reboots.
 
 ---
 
@@ -65,8 +68,10 @@ The Qualcomm QRB2210 is a quad-core Cortex-A53. Mainstream inference tools run *
 
 ## 4. Mode 3: Live-Coding Synth (External Speakers)
 
-### Audio Pipeline
-- Configure **PipeWire** (with `pipewire-jack`) or **JACK** with realtime audio scheduling (`rtprio`, `memlock`) outputting to either the **Arduino UNO Media Carrier 3.5 mm Line Out** (Path A) or a **USB-C Audio DAC** (Path B) feeding powered external speakers.
+### Linux Audio Pipeline & Latency Tuning
+- **Primary Output (UAC2):** Route audio directly through **ALSA (`hw:`)** or **PipeWire / JACK (`pw-jack`)** into a dedicated **USB Audio Class 2.0 (UAC2)** DAC or 2-in/2-out audio interface feeding external speakers. Avoid Bluetooth audio for live coding or performance due to high latency.
+- **Realtime Privileges & Buffers:** Add the user to the `audio` group, configure PAM realtime limits (`rtprio` / `memlock`), and tune period/buffer sizes (64–128 samples @ 48 kHz) for ~4–8 ms output latency (~6–12 ms round-trip) without dropouts. If running anything inside App Lab / Docker containers, explicitly pass `/dev/snd` and audio group permissions into the container.
+- **Optional `PREEMPT_RT` Upgrade Path:** If tighter scheduling determinism is wanted on Linux, compile/boot a custom `CONFIG_PREEMPT_RT` Debian kernel with CPU core isolation (`isolcpus`) on 1–2 Cortex-A53 cores plus USB IRQ pinning for the audio interface.
 
 ### Lightweight ARM64 Live-Coding Stacks (4 GB Friendly)
 Choose engines that run natively without bloated browser/Electron overhead:
@@ -81,8 +86,12 @@ Choose engines that run natively without bloated browser/Electron overhead:
   - Very low CPU/RAM overhead for custom synth patches and procedural DSP.
 - *Caveat on heavier stacks:* Browser-based live coders (e.g., Strudel in Chromium) or full GUI **Sonic Pi** consume noticeably more RAM on 4 GB; test carefully or swap audio-only modes cleanly if using them.
 
-### Dual-Brain Hardware Synth Advantage
-Because the STM32U585 sits right next to the Linux audio engine:
-- Plug potentiometers, rotary encoders, faders, or switches into the exposed UNO GPIO / Qwiic bay.
-- Sample them deterministically on the STM32 and stream changes via `arduino-router` (or raw UART) to a lightweight Linux bridge converting values into **OSC / ALSA MIDI** messages for SuperCollider, Pure Data, or ORCA.
-- Mirror clock pulses, active step patterns, or audio levels onto the onboard **8×13 LED matrix**.
+### Dual-Brain STM32 Synth Roles ("Control Surface" + "Mini-Bela" DSP)
+Because the STM32U585 sits right next to the Linux audio engine, it supports two complementary hardware-synth workflows:
+
+1. **Deterministic Hardware Control Surface:**
+   - Plug potentiometers, rotary encoders, faders, or switches into the exposed UNO GPIO / Qwiic bay.
+   - Sample them deterministically on the STM32 and stream changes via `arduino-router` (or raw UART) to a lightweight Linux bridge converting values into **OSC / ALSA MIDI** messages for SuperCollider, Pure Data, or ORCA.
+   - Mirror clock pulses, active step patterns, or audio levels onto the onboard **8×13 LED matrix**.
+2. **Optional Hard Real-Time "Mini-Bela" Audio Coprocessor:**
+   - Run bare-metal / Zephyr C++ or **Faust** DSP directly on the **STM32U585** driving an external I²S codec/DAC over hardware **`SAI1` / `SAI2`** for true **sub-2 ms deterministic audio latency**, while using Linux for pattern sequencing, live-coding UI, and preset management over `arduino-router` or raw UART (`/dev/ttyHS1`).
