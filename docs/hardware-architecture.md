@@ -83,6 +83,19 @@ To make hardware tinkering natural without tearing down the cyberdeck:
   - **Hardware Wi-Fi / radio kill switch** (triggers `rfkill block wifi` on Linux for distraction-free writing)
 - **Synth Control Surface:** Exposed analog pins and digital/Qwiic inputs can host plug-in potentiometers, rotary encoders, or arcade buttons read by the STM32 and streamed to the synth engine.
 
+### Exposing the Onboard 8×13 LED Matrix
+
+![Concept render of recessed Arduino UNO Q bay with smoked-diffuser 8x13 LED matrix](images/led-matrix-bay-concept.png)
+
+- **Board Geometry Advantage:** The UNO Q's **8×13 blue SMD LED matrix** (104 PWM-dimmable pixels driven by the STM32U585) sits nearly flush on the top PCB face (~1 mm tall), whereas the two flanking female Arduino UNO GPIO header strips stand ~8.5 mm tall. Bringing the enclosure bezel flush with the top of those GPIO headers naturally creates a **~7.5 mm vertical pocket** right over the LED matrix.
+- **Recommended Method — Flush Smoked Diffuser + 3D-Printed 8×13 Pixel Baffle:**
+  - Fill that ~7.5 mm pocket with a thin, dark 3D-printed **8×13 egg-crate light baffle** topped with a flush **1.5–2 mm matte smoked acrylic (PMMA) lens**.
+  - Prevents optical bleed between adjacent SMD LEDs, tames harsh night-time glare during Freewriter mode (on top of STM32 PWM dimming), seals exposed PCB pads from stray jumper leads, and sits clean/stealthy when powered off.
+- **Thermal Clearance:** Keep machined ventilation slots (or a low-profile heatsink cutout) adjacent to the LED window over the Qualcomm QRB2210 SoC so the covered diffuser pocket does not trap processor heat.
+- **Alternative Mounts:**
+  - *Angled Shoulder / Visor Mount (30–45°):* Tilts the UNO Q bay toward eye level beside the 7" display (pairs naturally with the short 22-pin FPC ribbon when using Option 1 MIPI-DSI).
+  - *Clear / Smoked Skeleton Window:* A single laser-cut polycarbonate window spanning the center of the board for a raw exposed-PCB look (simpler to fabricate, though without per-pixel baffle separation).
+
 ---
 
 ## 6. RF, Networking & Expansion Ports (Recon / Observatory Mode)
