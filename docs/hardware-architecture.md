@@ -63,17 +63,45 @@ With UAC2 audio prioritized, two display layouts fit cleanly:
 
 ---
 
-## 4. Input: Keyboard & Touchpad
+## 4. Clamshell Packaging, Size, Weight & Thickness Budget
+
+A folding **clamshell** layout protects the ~7" screen, keyboard, and exposed electronics in a bag while prioritizing compact dimensions, low weight, and a slim closed profile.
+
+### Verified Component Dimensions & Z-Height Drivers
+- **Arduino UNO Q PCB:** `68.85 × 53.34 mm` (~25–35 g), `~10.5 mm` overall height (~1.6 mm PCB + ~8.5 mm top female GPIO headers + `<2 mm` bottom components).
+- **Arduino UNO Media Carrier (Z-Height Catch):** `68.58 × 53.34 mm` footprint, but stacking it underneath the UNO Q with passthrough headers and 3.5 mm audio jacks pushes vertical stack clearance to **~20–25 mm**—which would force a closed clamshell to **~36–40 mm** thick unless replaced or bypassed.
+- **Waveshare `7-DSI-TOUCH-A` (7" 720×1280 IPS):** Active area `155.0 × 88.0 mm`, outer module `189.3 × 120.2 mm`, thickness `9.3 mm` (display driver integrated directly onto the FPC). In a thin lid shell, this builds to a **~11–12 mm lid**.
+
+### Thinness Levers (Targeting ~22–28 mm Closed)
+1. **Skip the Full Media Carrier Stack:** Either use a low-profile `JMEDIA`-to-22-pin FPC adapter/custom carrier (~14–15 mm UNO Q stack) **or** choose Display Option 2 (standalone UNO Q at ~10.5 mm + a slim 7" HDMI panel connected via a flat FPC micro-HDMI ribbon).
+2. **Low-Profile Keyboard:** Avoid full-height Cherry MX mechanical switches (~18–20 mm tall). Use either a **laptop scissor-switch keyboard module** (~5–6 mm thick) or **Kailh Choc v1 / Choc Mini** low-profile mechanical switches (~11–12 mm total switch+keycap+PCB height).
+3. **Flat Internals:** Pair flat **LiPo pouch cells** (~5–6 mm thick) with a stripped-down slim USB-C hub PCB and compact UAC2 DAC PCB rather than thick cylindrical 18650 cells or bulky plastic hub housings.
+
+### Clamshell Mechanical Layout & Hinge Routing
+- **UNO Q in the Base (Upper Deck Strip):** Mount the UNO Q horizontally inside a **~55 mm deep rear strip** directly below the hinge and above the keyboard. This keeps the center of gravity low (preventing tip-back when tapping the touchscreen), anchors breadboard wiring firmly on the desk, and places the **8×13 smoked-diffuser LED matrix** immediately below the display like a status bar.
+- **Closed Protection & Matrix Peek:** Shutting the lid shields the screen, keyboard, touchpad, GPIO headers, and LED matrix; optionally cut a narrow smoked-acrylic peek window into the lid's front lip (or step the rear UNO strip slightly proud) if you want the 8×13 status matrix visible while folded.
+- **Hinge & Cable Routing:** Use laptop friction torque hinges (e.g., ThinkPad/Framework/Southco-style) stiff enough to absorb touchscreen taps without flexing back. Route either the single flexible **22-pin MIPI-DSI FPC ribbon** (Option 1) or a flat **FPC micro-HDMI ribbon + slim 4-wire silicone USB touch cable** (Option 2) in a gentle barrel/S-curve through a hollow hinge channel.
+
+### Two Clamshell Size Classes
+
+| Size Class | Closed Dimensions | Target Weight | Keyboard & Ergonomics | Lid / Screen Fit |
+| :--- | :--- | :--- | :--- | :--- |
+| **Class 1 — Pocket / Sub-Notebook** | `~205–225 × 140–145 × ~24–28 mm` | `~550–700 g` | ~85 mm deep reduced-pitch (`16–17 mm`) compact keyboard + compact touchpad / TrackPoint below the ~55 mm UNO Q strip | Lid tightly wraps the 7" Waveshare (`189.3 × 120.2 mm`) panel |
+| **Class 2 — Full-Pitch Ultracompact** | `~260–285 × 150–160 × ~22–28 mm` | `~700–900 g` | Full **`19 mm` pitch** low-profile scissor or Kailh Choc keyboard (far more comfortable for long freewriting sessions) + wider upper tinkering bay beside the UNO Q | Centers the 7" panel cleanly or scales to an 8"–8.8" screen without enlarging the base |
+
+---
+
+## 5. Input: Keyboard & Touchpad
 
 - **Wired USB (Preferred for Cyberdeck Ergonomics):**
-  - Compact mechanical keyboard (40%, 60%, or ortholinear) + standalone USB trackpad module (e.g., Cirque GlidePoint or compact OEM touchpad) routed through an internal USB hub.
+  - Low-profile scissor-switch or Kailh Choc compact keyboard (40%, 60%, or ortholinear) + standalone thin USB trackpad module (e.g., Cirque GlidePoint or compact OEM laptop touchpad) routed through an internal USB hub.
   - Zero wireless wake latency, no extra batteries to charge, and rock-solid reliability during rapid live-coding or freewriting sessions.
 - **Bluetooth (Alternative):**
   - Reduces internal wiring and allows detaching the keyboard, at the expense of wake lag and battery management.
 
 ---
 
-## 5. Exposed GPIO & Hacking Bay
+## 6. Exposed GPIO & Hacking Bay
 
 To make hardware tinkering natural without tearing down the cyberdeck:
 
@@ -98,7 +126,7 @@ To make hardware tinkering natural without tearing down the cyberdeck:
 
 ---
 
-## 6. RF, Networking & Expansion Ports (Recon / Observatory Mode)
+## 7. RF, Networking & Expansion Ports (Recon / Observatory Mode)
 
 To support passive wireless observation and defensive LAN/IoT auditing cleanly without compromising the core cyberdeck enclosure:
 
@@ -114,7 +142,7 @@ Reserve at least **one externally accessible USB port** on the cyberdeck's power
 
 ---
 
-## 7. Critical UNO Q Hardware Gotchas
+## 8. Critical UNO Q Hardware Gotchas
 
 Design power distribution, audio routing, and the GPIO bay around these board-specific behaviors from day one:
 
@@ -141,3 +169,6 @@ Design power distribution, audio routing, and the GPIO bay around these board-sp
 
 ### 6. Onboard Wi-Fi Monitor Mode Restriction (`WCBN3536A`)
 - Do not assume the built-in Wi-Fi chipset can enter raw 802.11 monitor mode. Use an external mainline-supported USB Wi-Fi dongle (e.g., `MT7612U` or `MT7921U`) whenever passive Wi-Fi frame or probe-request capture is required.
+
+### 7. Media Carrier Z-Height Impact on Thin Clamshells
+- Stacking the official Arduino UNO Media Carrier underneath the UNO Q adds ~20–25 mm of vertical board clearance (versus ~10.5 mm for the standalone UNO Q). For a sub-28 mm slim clamshell, use either a flat `JMEDIA`-to-22-pin FPC breakout or Display Option 2 (HDMI via flat FPC ribbon).

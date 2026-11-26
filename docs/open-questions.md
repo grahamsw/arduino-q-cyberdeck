@@ -5,12 +5,11 @@ Track architectural decisions here before finalizing the Bill of Materials (BOM)
 ---
 
 ## 1. Form Factor & Enclosure
-- **Status:** Open
-- **Decision:** TBD
-- **Options:**
-  - **Clamshell laptop:** Hinged ~7" screen, protected when closed, compact footprint.
-  - **Chunky wedge / slab:** Fixed-angle ~7" screen above keyboard (classic TRS-80 Model 100 / cyberdeck silhouette), very sturdy for typing and GPIO tinkering.
-  - **Pelican / rugged case:** Built into a hard shell with generous internal room for batteries, speakers, and breakout bays.
+- **Status:** Direction Set (Slim Clamshell Priority)
+- **Decision:** **Folding clamshell** prioritizing compact overall size, low weight, and a thin closed profile (`~22–28 mm` target), with the Arduino UNO Q + 8×13 LED matrix + GPIO bay mounted horizontally in the base's rear ~55 mm deck strip below the hinge.
+- **Remaining Sub-Decision:**
+  - **Class 1 — Pocket / Sub-Notebook:** `~205–225 × 140–145 × ~24–28 mm` closed (`~550–700 g`), `16–17 mm` reduced key pitch, tight 7" lid matching the Waveshare `7-DSI-TOUCH-A` (`189.3 × 120.2 mm`).
+  - **Class 2 — Full-Pitch Ultracompact:** `~260–285 × 150–160 × ~22–28 mm` closed (`~700–900 g`), full `19 mm` pitch low-profile keyboard (better for long freewriting) + wider upper tinkering bay beside the UNO Q; 7" or 8"–8.8" lid.
 
 ## 2. Power Strategy
 - **Status:** Open
@@ -27,17 +26,18 @@ Track architectural decisions here before finalizing the Bill of Materials (BOM)
   - **Internal panel-mounted UAC2 DAC board** (cleanest integrated chassis jacks, stereo out) vs. **compact 2-in/2-out USB audio interface** (adds low-noise stereo/instrument inputs alongside stereo outputs).
 
 ## 4. Display & External Monitor Strategy
-- **Status:** Direction Set (External Display Required; Wireless Acceptable)
+- **Status:** Direction Set (External Display Required; Slim Clamshell Z-Height Constraint)
 - **Options:**
-  - **Option 1 (Cleanest USB Audio Bus):** **Arduino UNO Media Carrier** (for MIPI-DSI only) + **Waveshare `7-DSI-TOUCH-A`** + **wireless casting** (Miracast / Chromecast / Sunshine) for on-the-fly external screens + optional `arduino-linux-config` reboot into wired USB-C DP Alt-Mode when docked.
-  - **Option 2 (Zero-Reboot Wired External Display):** Powered multi-TT USB-C PD hub (HDMI out) + **2-way HDMI switch** to a 7" HDMI/USB touchscreen or external monitor (eliminates the Media Carrier, shares USB hub with UAC2 audio).
+  - **Option 1 (Cleanest USB Audio Bus — Slimmed):** **Low-profile `JMEDIA`-to-22-pin FPC breakout** (avoiding the ~20–25 mm full Arduino UNO Media Carrier stack unless chassis thickness can expand to ~36–40 mm) + **Waveshare `7-DSI-TOUCH-A`** + **wireless casting** (Miracast / Chromecast / Sunshine) + optional `arduino-linux-config` reboot into wired USB-C DP Alt-Mode when docked.
+  - **Option 2 (Zero-Reboot Wired External Display, Thin Base):** Standalone UNO Q (`~10.5 mm` tall) + slim powered multi-TT USB-C PD hub + slim 7" HDMI/USB touchscreen (via flat FPC micro-HDMI ribbon) + **2-way HDMI switch** for zero-reboot wired external monitors.
 
 ## 5. Keyboard & Touchpad Hardware
-- **Status:** Open
+- **Status:** Open (Thin Profile Required)
 - **Decision:** TBD
 - **Options:**
-  - **Wired USB mechanical (40% / 60% / ortholinear) + standalone USB trackpad** (e.g., Cirque GlidePoint or compact touchpad module) — zero wake lag, no secondary batteries.
-  - **Bluetooth keyboard/trackpad** — fewer internal cables, accepts wireless wake latency and separate charging.
+  - **Laptop scissor-switch keyboard module (`~5–6 mm` thick) + slim USB/I²C touchpad** — thinnest possible clamshell profile; available in `16–17 mm` pocket pitch or `19 mm` full pitch.
+  - **Kailh Choc v1 / Choc Mini low-profile mechanical (`~11–12 mm` total height) + thin USB trackpad** — superior tactile typing feel for freewriting/live coding while still keeping closed thickness under ~28 mm.
+  - **Bluetooth low-profile keyboard/trackpad** — fewer internal cables, accepts wireless wake latency and separate charging.
 
 ## 6. Freewriter / Typewriter UX
 - **Status:** Open
