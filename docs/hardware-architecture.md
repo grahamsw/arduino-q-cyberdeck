@@ -89,6 +89,19 @@ A folding **clamshell** layout protects the ~7" screen, keyboard, and exposed el
 | **Class 1 — Pocket / Sub-Notebook** | `~205–225 × 140–145 × ~24–28 mm` | `~550–700 g` | ~85 mm deep reduced-pitch (`16–17 mm`) compact keyboard + compact touchpad / TrackPoint below the ~55 mm UNO Q strip | Lid tightly wraps the 7" Waveshare (`189.3 × 120.2 mm`) panel |
 | **Class 2 — Full-Pitch Ultracompact** | `~260–285 × 150–160 × ~22–28 mm` | `~700–900 g` | Full **`19 mm` pitch** low-profile scissor or Kailh Choc keyboard (far more comfortable for long freewriting sessions) + wider upper tinkering bay beside the UNO Q | Centers the 7" panel cleanly or scales to an 8"–8.8" screen without enlarging the base |
 
+### Clamshell Concept Renders (With Scale)
+
+Scale props shown alongside each unit: a standard modern smartphone (`~147 × 71 × 8 mm`) and a matte-black ballpoint pen (`~145 mm`).
+
+#### Class 2 — Full-Pitch Ultracompact (Open)
+![Class 2 Full-Pitch Ultracompact Clamshell — Open](images/clamshell-class2-open.png)
+
+#### Class 2 — Full-Pitch Ultracompact (Closed Profile)
+![Class 2 Full-Pitch Ultracompact Clamshell — Closed Profile](images/clamshell-class2-closed.png)
+
+#### Class 1 — Pocket / Sub-Notebook (Open)
+![Class 1 Pocket / Sub-Notebook Clamshell — Open](images/clamshell-class1-pocket-open.png)
+
 ---
 
 ## 5. Input: Keyboard & Touchpad
