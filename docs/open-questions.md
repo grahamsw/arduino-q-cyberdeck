@@ -40,6 +40,7 @@ Track architectural decisions here before finalizing the Bill of Materials (BOM)
   - **Kailh Choc v1 / Choc Mini low-profile mechanical (`~11–12 mm` total height)** — superior tactile typing feel for freewriting/live coding while still staying thin (`~26–30 mm` closed).
   - **Bluetooth low-profile keyboard** — fewer internal cables, accepts wireless wake latency and separate charging.
 - **Compact Pointer Options (Replaces Oversized Trackpad):**
+  - **No base pointer / drop the touchpad completely (`0 mm` extra deck space):** 7" touchscreen + keyboard only — simplest hardware build with fewest cutouts and narrowest Class 2 footprint (`~245–255 mm`); plug in a USB mouse if docked to an external monitor.
   - **90s Glowing-Red Trackball (`~25 × 22 mm`):** Pimoroni RGB Trackball Breakout lit red over **I²C/Qwiic** (or mini optical red trackball) — classic 90s look, tiny footprint, zero extra USB port used.
   - **Cirque GlidePoint Circle (`35 mm` or `40 mm`):** Flush circular I²C/Qwiic or USB-C pad; also doubles nicely as a compact **X-Y Kaoss-Pad** synth FX surface.
   - **Azoteq TPS43 (`43 × 40 mm`):** Slim half-size rectangular multi-touch pad.

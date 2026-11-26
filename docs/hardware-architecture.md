@@ -99,6 +99,12 @@ Scale props shown alongside each unit: a standard modern smartphone (`~147 × 71
 #### Class 2 — Full-Pitch Ultracompact (Closed Profile)
 ![Class 2 Full-Pitch Ultracompact Clamshell — Closed Profile](images/clamshell-class2-closed.png)
 
+#### Class 2 — 90s Red Trackball Variant
+![Class 2 Clamshell — 90s Red Trackball Variant](images/clamshell-class2-trackball.png)
+
+#### Class 2 — Compact Circular Touchpad Variant (35–40 mm Cirque)
+![Class 2 Clamshell — Compact 35-40 mm Circular Touchpad Variant](images/clamshell-class2-mini-touchpad.png)
+
 #### Class 1 — Pocket / Sub-Notebook (Open)
 ![Class 1 Pocket / Sub-Notebook Clamshell — Open](images/clamshell-class1-pocket-open.png)
 
@@ -124,18 +130,19 @@ Getting a clean industrial finish does **not** require hand-cutting sheet metal,
   - Reduces internal wiring and allows detaching the keyboard, at the expense of wake lag and battery management.
 
 ### Compact Pointer Options (Reclaiming Class 2 Space to `~245–260 mm`)
-Because the 7" touchscreen and keyboard-first workflows handle most navigation, replacing a full laptop trackpad with a miniature pointer lets Class 2 shrink to `~245–260 mm` wide or keep cleaner deck layout:
+Because the 7" touchscreen and keyboard-first workflows handle most navigation, eliminating or shrinking the base trackpad lets Class 2 drop down to `~245–260 mm` wide or keep a full-width keyboard layout:
+- **No Base Touchpad / Pointer At All (`0 mm` extra space — 7" Touchscreen + Keyboard Only):** The simplest build with the fewest parts, fewest chassis cutouts, and narrowest full-pitch footprint (`~245–255 mm`). Works naturally for TTY/TUI writing, live coding, and tapping the 7" lid; the trade-off is reaching up to the screen for fine cursor edits and plugging in a USB mouse when docked to an external monitor.
 - **90s Red Trackball (`~25 × 22 mm`):** e.g., **Pimoroni RGB Trackball Breakout** over **I²C/Qwiic** lit glowing red (or a compact optical red trackball module). Delivers unmistakable 90s cyberdeck feel in a tiny footprint and reads cleanly on the STM32U585 Qwiic bus → Linux `uinput` without burning a USB port.
 - **Cirque GlidePoint Circle (`35 mm` or `40 mm` diameter):** Watch-face-sized flush matte circular capacitive pad supporting tap-to-click and circular edge scrolling; wires directly over I²C/Qwiic to the STM32 (zero extra USB MCU needed) or via a pre-built USB-C Cirque breakout. Doubles nicely as a miniature **X-Y Kaoss-Pad** filter/FX controller in Synth mode.
 - **Azoteq TPS43 (`43 × 40 mm`):** Slim rectangular multi-touch capacitive module if a traditional rectangular pad is desired at roughly half a standard trackpad's footprint.
 - **Integrated TrackPoint / Mini-Pad Keyboard (`0 mm` extra deck space):** Drop-in slim keyboard already equipped with a red ThinkPad-style TrackPoint or integrated pointer.
 
-### Expressive Synth Input & Touchscreen vs. Non-Touchscreen Trade-Off
+### Expressive Synth Input & Dropping the Touchpad
 - **Touchpad vs. 7" Multi-Touch vs. Piezo Pads for Music:**
   - *Capacitive touchpad:* Best as an expressive **X-Y / pressure Kaoss Pad** for continuous filter sweeps and FX modulation—not ideal for crisp velocity drum hits.
   - *7" Multi-touch display:* Ideal for reconfigurable **TouchOSC / Open Stage Control** performance surfaces (multi-faders, step sequencers, X-Y pads, and drum trigger grids).
   - *Genuine finger-drumming:* For true Bela-style sub-millisecond velocity-sensitive drum triggers, plug 2–4 inexpensive **piezo discs or FSR pads** directly into the exposed **STM32U585 analog ADC pins**.
-- **Why Keep the Touchscreen:** Dropping touch only saves `~2–3 mm` thickness and `~30–50 g` weight, whereas keeping capacitive touch on the Waveshare `7-DSI-TOUCH-A` adds **zero extra cables** (I²C touch shares the 22-pin FPC ribbon), unlocks full TouchOSC-style synth instruments, easily takes a `~$8` matte anti-glare screen protector for writing, and can be software-disabled automatically in Freewriter mode.
+- **Dropping the Touchpad vs. Keeping a Tiny Pointer:** Assuming you keep the **7" capacitive touchscreen** (with a `~$8` matte anti-glare film and automatic software touch-disable during Freewriter mode), **dropping the base touchpad entirely** is completely viable for a keyboard-first deck. A tiny **90s red trackball** or **`35–40 mm` Cirque** stays worthwhile only if you want zero-reach wrist cursor control while typing, an X-Y Kaoss surface below the screen, or built-in mousing when docked to an external display.
 
 ---
 
