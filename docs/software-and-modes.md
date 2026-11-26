@@ -35,6 +35,8 @@ The cyberdeck runs **Debian Linux** on the Qualcomm QRB2210 MPU (4 GB RAM, 32 GB
   - Optional sync (Syncthing or `git push`) only when Wi-Fi is deliberately enabled.
 - **True Offline Toggle:**
   - Wire a physical toggle switch to GPIO that invokes `rfkill block wifi` (and updates the 8×13 LED matrix) so the cyberdeck becomes a pure, air-gapped typewriter at the flick of a switch.
+- **Palm / Accidental Touch Suppression:**
+  - Automatically disable touchscreen digitizer input (via compositor rule or `xinput`) when entering Freewriter mode so stray finger brushes never jump the cursor while typing.
 
 ### AI Proofing & Planning Strategy (4 GB RAM Reality Check)
 The Qualcomm QRB2210 is a quad-core Cortex-A53. Mainstream inference tools run **CPU-bound** here (GPU acceleration via Adreno 702 is limited/experimental for standard GGUF runtimes). That creates a clear split between what should run locally vs. externally:
@@ -96,6 +98,11 @@ Because the STM32U585 sits right next to the Linux audio engine, it supports two
    - Mirror clock pulses, active step patterns, or audio levels onto the onboard **8×13 LED matrix**.
 2. **Optional Hard Real-Time "Mini-Bela" Audio Coprocessor:**
    - Run bare-metal / Zephyr C++ or **Faust** DSP directly on the **STM32U585** driving an external I²S codec/DAC over hardware **`SAI1` / `SAI2`** for true **sub-2 ms deterministic audio latency**, while using Linux for pattern sequencing, live-coding UI, and preset management over `arduino-router` or raw UART (`/dev/ttyHS1`).
+
+### Touch & Expressive Performance Surfaces
+- **7" Multi-Touch Synth UIs (`Open Stage Control`):** Run **Open Stage Control** locally on Debian (or Pure Data touch GUIs) for reconfigurable TouchOSC-style multi-fader banks, X-Y Kaoss pads, step sequencers, and trigger grids speaking native OSC directly to SuperCollider, Pure Data, or ORCA.
+- **Compact Touchpad as X-Y FX Pad:** If using a capacitive pad (e.g., Cirque `35/40 mm` or Azoteq `TPS43`), optionally switch it in Synth mode from mouse pointer to raw `X/Y/pressure` OSC output for real-time filter/FX sweeps (while using the 7" touchscreen or a 90s red trackball for navigation).
+- **Velocity-Sensitive Drum/Trigger Pads on STM32:** For genuine finger-drumming, plug 2–4 cheap **piezo discs or FSR pads** into the exposed **STM32U585 analog ADC pins** for true sub-millisecond velocity-sensitive triggers routed to Linux OSC/MIDI or STM32 DSP.
 
 ---
 

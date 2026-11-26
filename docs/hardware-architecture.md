@@ -102,15 +102,40 @@ Scale props shown alongside each unit: a standard modern smartphone (`~147 × 71
 #### Class 1 — Pocket / Sub-Notebook (Open)
 ![Class 1 Pocket / Sub-Notebook Clamshell — Open](images/clamshell-class1-pocket-open.png)
 
+### 3-Stage Fabrication Roadmap (Beginner-Friendly Factory Finish)
+
+Getting a clean industrial finish does **not** require hand-cutting sheet metal, routing acrylic, or sanding/painting prints. Use parametric CAD + commercial industrial 3D printing so dimensional precision handles the aesthetics:
+
+- **Parametric CAD + HP MJF PA12 Nylon:** Model the shell in code (**OpenSCAD** or **CadQuery**) driven directly by digital-caliper measurements of off-the-shelf drop-in modules. Order the final enclosure from **JLCPCB** or **PCBWay** in **HP MJF PA12 Nylon (dyed matte black)** (`±0.2 mm` accuracy, fine-grained charcoal finish straight out of the box, typically `~$45–$90` for a clamshell set). Pair with a `~$10` laser-cut `2 mm` matte smoked acrylic LED lens, black **M2.5 hex screws + brass standoffs/heat-set inserts**, and **off-the-shelf laptop friction torque hinges** (never 3D-print friction hinges, as plastic quickly wears sloppy).
+- **Stage 1 — Caseless Desk Prototype (Cardboard / Acrylic Backplate, `~$0` shell):** Tape/mount the UNO Q, screen, keyboard, pointer, and audio DAC flat on cardboard or a scrap acrylic sheet first. Prove the Linux stack, synth latency, and daily typing ergonomics—and measure real cable bend radii—before designing a shell.
+- **Stage 2 — Cheap Draft Fit-Check Print (PLA):** Print inexpensive PLA test plates or hinge/bezel brackets (local library, makerspace, or a `~$15–$20` draft print) to verify machine-part tolerances, screw alignment, key clearance, and hinge stiffness.
+- **Stage 3 — Final MJF PA12 Shell:** Tune any tight CAD tolerances discovered in Stage 2, order the dyed-black MJF PA12 parts + smoked acrylic diffuser, and bolt the already-working electronics straight in with a hex driver.
+- **First-Build Clearance Rule:** Leave `~3–5 mm` of grace on Z-height (`~26–30 mm` closed instead of squeezing down to `21 mm`) so off-the-shelf connectors and ribbons clear comfortably without micro-soldering.
+
 ---
 
-## 5. Input: Keyboard & Touchpad
+## 5. Input: Keyboard, Compact Pointers & Synth Control
 
+### Keyboard Transport
 - **Wired USB (Preferred for Cyberdeck Ergonomics):**
-  - Low-profile scissor-switch or Kailh Choc compact keyboard (40%, 60%, or ortholinear) + standalone thin USB trackpad module (e.g., Cirque GlidePoint or compact OEM laptop touchpad) routed through an internal USB hub.
+  - Low-profile scissor-switch or Kailh Choc compact keyboard (40%, 60%, or ortholinear) routed through an internal USB hub.
   - Zero wireless wake latency, no extra batteries to charge, and rock-solid reliability during rapid live-coding or freewriting sessions.
 - **Bluetooth (Alternative):**
   - Reduces internal wiring and allows detaching the keyboard, at the expense of wake lag and battery management.
+
+### Compact Pointer Options (Reclaiming Class 2 Space to `~245–260 mm`)
+Because the 7" touchscreen and keyboard-first workflows handle most navigation, replacing a full laptop trackpad with a miniature pointer lets Class 2 shrink to `~245–260 mm` wide or keep cleaner deck layout:
+- **90s Red Trackball (`~25 × 22 mm`):** e.g., **Pimoroni RGB Trackball Breakout** over **I²C/Qwiic** lit glowing red (or a compact optical red trackball module). Delivers unmistakable 90s cyberdeck feel in a tiny footprint and reads cleanly on the STM32U585 Qwiic bus → Linux `uinput` without burning a USB port.
+- **Cirque GlidePoint Circle (`35 mm` or `40 mm` diameter):** Watch-face-sized flush matte circular capacitive pad supporting tap-to-click and circular edge scrolling; wires directly over I²C/Qwiic to the STM32 (zero extra USB MCU needed) or via a pre-built USB-C Cirque breakout. Doubles nicely as a miniature **X-Y Kaoss-Pad** filter/FX controller in Synth mode.
+- **Azoteq TPS43 (`43 × 40 mm`):** Slim rectangular multi-touch capacitive module if a traditional rectangular pad is desired at roughly half a standard trackpad's footprint.
+- **Integrated TrackPoint / Mini-Pad Keyboard (`0 mm` extra deck space):** Drop-in slim keyboard already equipped with a red ThinkPad-style TrackPoint or integrated pointer.
+
+### Expressive Synth Input & Touchscreen vs. Non-Touchscreen Trade-Off
+- **Touchpad vs. 7" Multi-Touch vs. Piezo Pads for Music:**
+  - *Capacitive touchpad:* Best as an expressive **X-Y / pressure Kaoss Pad** for continuous filter sweeps and FX modulation—not ideal for crisp velocity drum hits.
+  - *7" Multi-touch display:* Ideal for reconfigurable **TouchOSC / Open Stage Control** performance surfaces (multi-faders, step sequencers, X-Y pads, and drum trigger grids).
+  - *Genuine finger-drumming:* For true Bela-style sub-millisecond velocity-sensitive drum triggers, plug 2–4 inexpensive **piezo discs or FSR pads** directly into the exposed **STM32U585 analog ADC pins**.
+- **Why Keep the Touchscreen:** Dropping touch only saves `~2–3 mm` thickness and `~30–50 g` weight, whereas keeping capacitive touch on the Waveshare `7-DSI-TOUCH-A` adds **zero extra cables** (I²C touch shares the 22-pin FPC ribbon), unlocks full TouchOSC-style synth instruments, easily takes a `~$8` matte anti-glare screen protector for writing, and can be software-disabled automatically in Freewriter mode.
 
 ---
 
