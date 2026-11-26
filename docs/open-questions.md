@@ -64,3 +64,10 @@ Track architectural decisions here before finalizing the Bill of Materials (BOM)
   - **Cloud APIs** (e.g., Claude Code / Gemini CLI / OpenCode over Wi-Fi)
   - **Home workstation over Tailscale** (offloads large local LLMs like Ollama/vLLM to desktop GPU)
   - **Strictly offline-first** (Harper/Vale deterministic proofing + on-demand `llama.cpp` 0.5B–1.5B micro-model only)
+
+## 9. Network & RF Observatory Expansion Scope
+- **Status:** Deferred (Future Mode — Port Budget Noted)
+- **Decision:** TBD
+- **Options:**
+  - **External USB port only (lightest):** Keep one accessible USB port on the chassis hub to plug in a mainline monitor-mode Wi-Fi dongle (`MT7612U` / `MT7921U`), USB Ethernet, or receive-only `RTL-SDR` only when needed.
+  - **Built-in cyberdeck RF bay:** Mount a compact internal monitor-mode Wi-Fi module wired to an external SMA antenna jack on the enclosure.

@@ -13,10 +13,11 @@ The cyberdeck runs **Debian Linux** on the Qualcomm QRB2210 MPU (4 GB RAM, 32 GB
   - A simple launcher script bound to a dedicated key chord (or read from a physical GPIO toggle/rotary switch on the STM32 via `arduino-router`) that cleanly swaps foreground apps and starts/stops heavy background services (like the audio server or local LLM server) so modes don't compete for RAM.
 - **Onboard 8×13 LED Matrix as Ambient HUD:**
   - Drive the integrated 8×13 LED matrix from the STM32 to reflect live system state without cluttering the 7" screen:
-    - Active mode glyph (`WRITE`, `GPIO`, `SYNTH`)
+    - Active mode glyph (`WRITE`, `GPIO`, `SYNTH`, `RECON`)
     - Session word-count progress bar during freewriting
     - Wi-Fi online/air-gapped badge
     - Beat clock / step sequencer or VU meter in synth mode
+    - RF density bar or packet-activity waterfall in recon mode
 - **External Display Workflows:**
   - *Wireless casting on demand (Option 1):* Launch **Miracast / Wi-Fi Direct (`gnome-network-displays`)**, **Chromecast** (Chromium Desktop Cast, `catt`, or `mkchromecast`), or **Sunshine/Moonlight** for external displays without rebooting. Keep casting disabled during ultra-low-buffer audio work to avoid Wi-Fi/encoder jitter.
   - *Wired DP Alt-Mode dock toggle:* Provide a helper script wrapping `arduino-linux-config` to switch the `.dtbo` display profile between internal MIPI-DSI and wired USB-C DisplayPort Alt-Mode across reboots.
@@ -95,3 +96,33 @@ Because the STM32U585 sits right next to the Linux audio engine, it supports two
    - Mirror clock pulses, active step patterns, or audio levels onto the onboard **8×13 LED matrix**.
 2. **Optional Hard Real-Time "Mini-Bela" Audio Coprocessor:**
    - Run bare-metal / Zephyr C++ or **Faust** DSP directly on the **STM32U585** driving an external I²S codec/DAC over hardware **`SAI1` / `SAI2`** for true **sub-2 ms deterministic audio latency**, while using Linux for pattern sequencing, live-coding UI, and preset management over `arduino-router` or raw UART (`/dev/ttyHS1`).
+
+---
+
+## 5. Mode 4: Network & RF Observatory ("Cyber / Recon Mode")
+
+### Vision & Ethical Guardrails ("For Good")
+Inspired by the terminal aesthetic of *The Matrix Reloaded* (where Trinity runs `nmap` and an SSH exploit in a real split-pane terminal) and critical-engineering art like **Julian Oliver's *Transparency Grenade***, this mode makes invisible wireless chatter and insecure network services tangible—strictly for privacy awareness, education, and hardening your own devices:
+
+- **Passive RF Observation (Listen-Only):** Read public broadcast metadata only—no packet injection, no deauthentication attacks, and no decryption or capture of private payloads.
+- **Privacy-Respecting Demo Mode:** When demonstrating ambient RF leakage in public spaces, hash or truncate MAC addresses and aggregate counts/categories (e.g., *"14 BLE trackers / 22 phone beacons / 3 open Wi-Fi APs"*) rather than logging or displaying raw identifiers.
+- **Active Auditing (Authorized Networks Only):** Restrict port scans, service probing, and vulnerability checks strictly to networks you own or have explicit permission to test (e.g., your home IoT VLAN or an isolated lab router).
+
+### Passive RF & Ambient Airspace Stack
+- **`Kismet`:** Unified passive observer combining Bluetooth/BLE (via the onboard BT 5.1 chip), 802.11 Wi-Fi frames (with an optional external `MT7612U`/`MT7921U` monitor-mode adapter), and optional receive-only `RTL-SDR` (`rtl_433`) ISM telemetry.
+- **Custom Terminal HUD (`tmux` + Python `Textual` / `Rich`):** Green/amber monochrome split-pane terminal dashboard displaying:
+  - Anonymized BLE broadcast activity (Apple Continuity/FindMy pings, wearables, trackers, vendor OUIs, RSSI proximity bars)
+  - Wi-Fi posture summary (Open/WEP vs. WPA2/WPA3 networks, channel congestion, hidden SSIDs)
+  - Local LAN chatter on connected networks (**mDNS / Bonjour** via `avahi-browse`, **SSDP / UPnP**, and **ARP** announcements)
+
+### Active Defensive Auditing & IoT Hygiene (Authorized Networks Only)
+- **`nmap` + `arp-scan`:** Fast host discovery, port/service version fingerprinting (`-sV`), and defensive scripts (`--script vuln`) to surface common home/IoT misconfigurations:
+  - Unencrypted management/shell protocols (Telnet, plain HTTP, FTP)
+  - Exposed UPnP port-forwarding services or unauthenticated SMB shares
+  - Weak TLS/ciphers (`testssl.sh`) or default IoT web admin panels
+  - Optional targeted **Nuclei** defensive templates paired with plain-English remediation checklists
+- **Genuine Terminal Diagnostics:** **`termshark`** / `tshark` (live packet inspection), **`bandwhich`** (per-process socket bandwidth), **`trippy`** / `mtr` (path/latency tracing), and **`wavemon`** (Wi-Fi signal/SNR monitor) for authentic terminal visuals backed by real utility.
+
+### Cross-Mode Synergy (LED Matrix & "Sonic Recon")
+- **8×13 LED Matrix RF HUD:** Stream live anonymized BLE/Wi-Fi density bars or packet-arrival waterfalls from Linux to the STM32 over `arduino-router`.
+- **Mode 3 + Mode 4 Crossover ("Sonic Recon"):** Route anonymized ambient wireless/mDNS event pulses over OSC into **SuperCollider** or **Pure Data** to sonify the invisible RF activity in a room—turning the cyberdeck into a generative ambient instrument driven by local wireless weather.

@@ -10,6 +10,7 @@ Build a self-contained, tactile cyberdeck around the Arduino UNO Q (4GB) featuri
 - **Exposed GPIO bay** for hands-on electronics projects, with on-deck scripting and AI-assisted development
 - **Live-coding synthesizer** outputting to external speakers (with optional hardware/GPIO controllers)
 - **Distraction-free freewriter / typewriter** (primary use case) with plain-text persistence and optional lightweight local or remote AI assistance for proofing and planning
+- **Network & RF observatory ("cyber / recon mode")** — terminal-first passive Wi-Fi/Bluetooth ambient data visualization and defensive network/IoT auditing on authorized networks
 
 ## Why the Arduino UNO Q (4GB)?
 
@@ -24,7 +25,7 @@ This "dual-brain" layout lets the deck run a full Linux writing/audio/coding env
 ## Documentation Index
 
 - [Hardware Architecture](docs/hardware-architecture.md) — Core specs, display/audio integration paths, input choices, exposed GPIO bay design, and UNO Q–specific hardware gotchas.
-- [Software & Modes](docs/software-and-modes.md) — Appliance-style Debian OS layout, the three primary operating modes (Freewriter, GPIO Lab, Live-Coding Synth), and the 4 GB RAM AI strategy.
+- [Software & Modes](docs/software-and-modes.md) — Appliance-style Debian OS layout, the four primary operating modes (Freewriter, GPIO Lab, Live-Coding Synth, Network & RF Observatory), and the 4 GB RAM AI strategy.
 - [Open Questions](docs/open-questions.md) — Decisions still to lock down before ordering parts and designing the enclosure.
 
 ## Project Status

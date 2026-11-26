@@ -79,13 +79,29 @@ To make hardware tinkering natural without tearing down the cyberdeck:
 
 - **Recessed Top/Side Bay:** Keep the UNO Q top headers, Qwiic port, and 8×13 LED matrix accessible through a clean chassis cutout, ideally paired with a small captive mini-breadboard tray and Qwiic daisy-chain slot. Preserve clear access to `SAI1`/`SAI2` pins if planning external STM32 I²S codec experiments.
 - **Physical Cyberdeck Controls via GPIO:** Dedicate 1–2 pins (or a Qwiic module) to tactile hardware controls such as:
-  - **Mode toggle / rotary switch** (Freewriter ↔ GPIO Lab ↔ Synth)
+  - **Mode toggle / rotary switch** (Freewriter ↔ GPIO Lab ↔ Synth ↔ Recon)
   - **Hardware Wi-Fi / radio kill switch** (triggers `rfkill block wifi` on Linux for distraction-free writing)
 - **Synth Control Surface:** Exposed analog pins and digital/Qwiic inputs can host plug-in potentiometers, rotary encoders, or arcade buttons read by the STM32 and streamed to the synth engine.
 
 ---
 
-## 6. Critical UNO Q Hardware Gotchas
+## 6. RF, Networking & Expansion Ports (Recon / Observatory Mode)
+
+To support passive wireless observation and defensive LAN/IoT auditing cleanly without compromising the core cyberdeck enclosure:
+
+### Onboard Wireless (`WCBN3536A` — Wi-Fi 5 + Bluetooth 5.1)
+- **Bluetooth / BLE:** Works out of the box on Debian (`BlueZ`, `btmon`, `bleak`, `Kismet`) for passive BLE advertisement scanning and device/vendor beacon inspection.
+- **Wi-Fi Monitor Mode Restriction:** Standard managed-mode AP scanning (`iw`, `nmcli`) works natively, **but raw 802.11 monitor mode** (needed to passively capture probe requests and management frames) is generally unsupported/restricted on stock Qualcomm mobile Wi-Fi drivers (`Operation not supported`).
+
+### Accessible USB Expansion (Plan Into Enclosure Early)
+Reserve at least **one externally accessible USB port** on the cyberdeck's powered hub so network/RF hardware can plug in cleanly when needed:
+- **Monitor-Mode USB Wi-Fi Adapter:** Choose chipsets with mainline in-kernel ARM64 Debian drivers—such as **MediaTek `MT7612U`** (`mt76x2u`, dual-band) or **`MT7921U`** (`mt7921u`)—to avoid brittle out-of-tree Realtek DKMS driver builds. Optional future upgrade: mount a compact USB Wi-Fi module internally wired to a bulkhead SMA antenna jack.
+- **Compact USB Gigabit Ethernet Dongle:** Enables direct wired patching into home routers/switches or isolated IoT test VLANs for authorized audits.
+- **Optional Receive-Only `RTL-SDR` Dongle:** Supports passive ISM-band (`433` / `868` / `915 MHz`) telemetry decoding via `rtl_433` (weather sensors, TPMS, smart utility meters) for purely passive RF awareness.
+
+---
+
+## 7. Critical UNO Q Hardware Gotchas
 
 Design power distribution, audio routing, and the GPIO bay around these board-specific behaviors from day one:
 
@@ -109,3 +125,6 @@ Design power distribution, audio routing, and the GPIO bay around these board-sp
 
 ### 5. USB Hub Quality for Isochronous Audio
 - Do not route a UAC2 audio interface behind a cheap single-TT USB hub shared with keyboards, touchscreens, or storage—use a quality powered **multi-TT USB 3.x hub** to avoid audio buffer dropouts (`xruns`).
+
+### 6. Onboard Wi-Fi Monitor Mode Restriction (`WCBN3536A`)
+- Do not assume the built-in Wi-Fi chipset can enter raw 802.11 monitor mode. Use an external mainline-supported USB Wi-Fi dongle (e.g., `MT7612U` or `MT7921U`) whenever passive Wi-Fi frame or probe-request capture is required.
